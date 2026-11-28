@@ -5,18 +5,18 @@
     qmk: {
       apiUrl: "https://api.github.com/repos/ergohaven/vial-qmk/releases?per_page=20",
       repository: "vial-qmk",
-      tagPattern: /^(\d+)\.(\d+)\.(\d+)$/,
+      tagPattern: /^(\d+)\.(\d+)(?:\.(\d+))?$/,
     },
     rmk: {
       apiUrl: "https://api.github.com/repos/ergohaven/rmk/releases?per_page=30",
       repository: "rmk",
-      tagPattern: /^v(\d+)\.(\d+)\.(\d+)$/,
+      tagPattern: /^v(\d+)\.(\d+)(?:\.(\d+))?$/,
     },
   };
 
   const parseVersion = (source, tag) => {
     const match = sources[source]?.tagPattern.exec(tag || "");
-    return match ? match.slice(1).map(Number) : null;
+    return match ? match.slice(1).map(part => Number(part || 0)) : null;
   };
 
   const compareVersions = (source, left, right) => {
@@ -95,7 +95,10 @@
       && parseVersion(source, release.tag_name)
       && Array.isArray(release.assets)
     ))
-    .sort((left, right) => compareVersions(source, right.tag_name, left.tag_name));
+    .sort((left, right) => (
+      (Date.parse(right.published_at) || 0) - (Date.parse(left.published_at) || 0)
+      || compareVersions(source, right.tag_name, left.tag_name)
+    ));
 
   const trustedAsset = (source, release, expectedName) => {
     const matches = release.assets.filter((asset) => {
@@ -130,17 +133,15 @@
   const resolveQmk = (entries, releases) => {
     if (!entries.length) return [];
 
-    for (const release of stableReleases("qmk", releases)) {
-      const resolved = entries.map((entry) => {
+    const candidates = stableReleases("qmk", releases);
+    return entries.flatMap((entry) => {
+      for (const release of candidates) {
         const expectedName = `${release.tag_name}_${entry.key}.uf2`;
         const asset = trustedAsset("qmk", release, expectedName);
-        return asset ? { entry, asset, tag: release.tag_name } : null;
-      });
-
-      if (resolved.every(Boolean)) return resolved;
-    }
-
-    return [];
+        if (asset) return [{ entry, asset, tag: release.tag_name }];
+      }
+      return [];
+    });
   };
 
   const resolveRmk = (entries, releases) => {

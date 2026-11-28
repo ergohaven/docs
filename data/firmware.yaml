@@ -9,7 +9,7 @@ groups:
         picker_order: 10
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.9/k04-v0.1.9.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/k04-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/k_04.entlayout
       - id: rmk-k04-qube
@@ -17,7 +17,7 @@ groups:
         picker_order: 11
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.8/k04-qube-v0.1.8.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/k04-qube-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/k_04.entlayout
       - id: rmk-k04-mini
@@ -25,7 +25,7 @@ groups:
         picker_order: 13
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.9/k04-mini-v0.1.9.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/k04-mini-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/k_04_mini.entlayout
       - id: rmk-k04-mini-qube
@@ -33,7 +33,7 @@ groups:
         picker_order: 14
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.8/k04-mini-qube-v0.1.8.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/k04-mini-qube-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/k_04_mini.entlayout
       - id: rmk-k04-micro
@@ -41,7 +41,7 @@ groups:
         picker_order: 16
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.9/k04-micro-v0.1.9.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/k04-micro-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/k_04_micro.entlayout
       - id: rmk-k04-micro-qube
@@ -49,7 +49,7 @@ groups:
         picker_order: 17
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.8/k04-micro-qube-v0.1.8.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/k04-micro-qube-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/k_04_micro.entlayout
 
@@ -64,7 +64,7 @@ groups:
         picker_break_before: true
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.8/k03-v0.1.8.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/k03-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/k_03.entlayout
       - id: rmk-k03-v4-qube
@@ -72,7 +72,7 @@ groups:
         picker_order: 21
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.8/k03-qube-v0.1.8.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/k03-qube-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/k_03.entlayout
       - id: rmk-imperial44
@@ -80,7 +80,7 @@ groups:
         picker_order: 24
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.8/imperial44-v0.1.8.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/imperial44-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/imperial44.entlayout
       - id: rmk-imperial44-qube
@@ -88,7 +88,7 @@ groups:
         picker_order: 25
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.8/imperial44-qube-v0.1.8.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/imperial44-qube-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/imperial44.entlayout
       - id: rmk-op36
@@ -96,7 +96,7 @@ groups:
         picker_order: 27
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.8/op36-v0.1.8.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/op36-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/op36.entlayout
       - id: rmk-op36-qube
@@ -104,7 +104,7 @@ groups:
         picker_order: 28
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.8/op36-qube-v0.1.8.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/op36-qube-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/op36.entlayout
       - id: rmk-velvet-v3
@@ -112,7 +112,7 @@ groups:
         picker_order: 30
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.8/velvet-v0.1.8.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/velvet-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/velvet_and_ui.entlayout
       - id: rmk-velvet-v3-qube
@@ -120,7 +120,7 @@ groups:
         picker_order: 31
         files:
           - label: { ru: Скачать, en: Firmware archive }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.8/velvet-qube-v0.1.8.zip
+            url: https://github.com/ergohaven/rmk/releases/download/v0.4/velvet-qube-v0.4.zip
           - label: { ru: Стандартная раскладка, en: Standard layout }
             url: /entlayout/velvet_and_ui.entlayout
 
@@ -136,7 +136,7 @@ groups:
         instruction: phenom_qmk
         files:
           - label: { ru: Скачать, en: Download }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_phenom_v1.uf2
+            url: https://github.com/ergohaven/vial-qmk/releases/download/1.0/1.0_phenom_v1.uf2
       - id: qmk-phenom-mini
         name: Phenom Mini
         picker_order: 15
@@ -144,7 +144,7 @@ groups:
         instruction: phenom_qmk
         files:
           - label: { ru: Скачать, en: Download }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_phenom_mini_v1.uf2
+            url: https://github.com/ergohaven/vial-qmk/releases/download/1.0/1.0_phenom_mini_v1.uf2
       - id: qmk-phenom-micro
         name: Phenom Micro
         picker_order: 18
@@ -152,119 +152,18 @@ groups:
         instruction: phenom_qmk
         files:
           - label: { ru: Скачать, en: Download }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_phenom_micro_v1.uf2
-      - id: qmk-k03-v3-v4
-        name: "K:03 v3/v4"
-        picker_order: 22
-        files:
-          - label: { ru: Скачать, en: Firmware }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_k03_v3_v4.uf2
-      - id: qmk-k03-pro-v2-v3
-        name: "K:03 PRO v2/v3"
-        picker_order: 23
-        files:
-          - label: { ru: Скачать, en: Firmware }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_k03pro_v2_v3.uf2
-      - id: qmk-hpd-classic
-        name: HPD Classic
-        picker_order: 19.5
-        instruction: qmk_split_new
-        description:
-          ru: 'Версия с несъёмными модулями: энкодер слева, трекбол справа'
-          en: 'Version with fixed modules: encoder on the left, trackball on the right'
-        files:
-          - label: { ru: Скачать, en: Download }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_hpd_v2_enc_ball.uf2
-      - id: qmk-imperial44-v3-v4
-        name: Imperial44 v3/v4
-        picker_order: 26
-        files:
-          - label: { ru: Скачать, en: Firmware }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_imperial44_v3_v4.uf2
-      - id: qmk-hpd-v2
-        name: HPD v2
-        picker_order: 29
-        files:
-          - label: { ru: Без модулей, en: No modules }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_hpd_v2.uf2
-          - label: { ru: Энкодер/трекбол, en: Encoder/trackball }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_hpd_v2_enc_ball.uf2
-          - label: { ru: Энкодер/тачпад, en: Encoder/touchpad }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_hpd_v2_enc_touch.uf2
-          - label: { ru: Энкодер/джойстик, en: Encoder/joystick }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_hpd_v2_enc_joy.uf2
-      - id: qmk-velvet-v3
-        name: Velvet v3
-        picker_order: 32
-        files:
-          - label: { ru: Скачать, en: Firmware }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_velvet_v3.uf2
+            url: https://github.com/ergohaven/vial-qmk/releases/download/1.0/1.0_phenom_micro_v1.uf2
       - id: qmk-macropad-v3
         name: M4CR0Pad v3
         picker_order: 34
         picker_break_before: true
         files:
           - label: { ru: Скачать, en: Firmware }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_macropad_v3.uf2
+            url: https://github.com/ergohaven/vial-qmk/releases/download/1.0/1.0_macropad_v3.uf2
       - id: qmk-sm62
         name: SM62
         picker_order: 19
         instruction: qmk_split_new
         files:
           - label: { ru: Скачать, en: Download }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.2.0/4.2.0_sm62_v1.uf2
-      - id: qmk-sm30
-        name: SM30
-        picker_order: 35
-        files:
-          - label: { ru: Скачать, en: Firmware }
-            url: https://github.com/ergohaven/vial-qmk/releases/download/4.0.6/4.0.6_sm30_v1.uf2
-
-  - id: zmk-previous
-    name:
-      ru: ZMK — беспроводные устройства
-      en: ZMK — wireless devices
-    devices:
-      - id: zmk-trackball-mini-30
-        name: Trackball Mini v3.0
-        picker_order: 40
-        picker_break_before: true
-        files:
-          - label: { ru: Скачать, en: Firmware }
-            url: https://github.com/ergohaven/ergohaven-zmk/releases/download/2026.03.16/trackball_v3.0-ergohaven-zmk.uf2
-      - id: zmk-trackball-mini-31
-        name: Trackball Mini v3.1
-        picker_order: 41
-        files:
-          - label: { ru: Скачать, en: Firmware }
-            url: https://github.com/ergohaven/ergohaven-zmk/releases/download/2026.03.16/trackball_v3.1-ergohaven-zmk.uf2
-      - id: zmk-trackball-royale
-        name: Trackball Royale
-        picker_order: 42
-        files:
-          - label: { ru: Скачать, en: Firmware }
-            url: https://github.com/ergohaven/ergohaven-zmk/releases/download/2026.03.16/trackball_royal-ergohaven-zmk.uf2
-
-  - id: service
-    name:
-      ru: Служебные прошивки
-      en: Service firmware
-    devices:
-      - id: service-rmk-reset
-        name: RMK - сброс всех настроек
-        name_en: RMK - reset all settings
-        files:
-          - label: { ru: Скачать, en: Reset firmware }
-            url: https://github.com/ergohaven/rmk/releases/download/v0.1.4/settings-reset-v0.1.4.zip
-      - id: service-zmk-reset
-        name: ZMK - сброс всех настроек
-        name_en: ZMK - reset all settings
-        files:
-          - label: { ru: Скачать, en: Reset firmware }
-            url: https://github.com/ergohaven/ergohaven-zmk/releases/download/2026.03.16/settings_reset-ergohaven-zmk.uf2
-      - id: service-zmk-qube
-        name: ZMK - миграция Qube с RMK
-        name_en: ZMK - Qube migration from RMK
-        files:
-          - label: { ru: Скачать, en: Migration firmware }
-            url: https://github.com/ergohaven/ergohaven-zmk/releases/download/2026.03.16/qube_rmk_to_zmk_reset.uf2
+            url: https://github.com/ergohaven/vial-qmk/releases/download/1.0/1.0_sm62_v1.uf2
