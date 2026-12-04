@@ -1,5 +1,6 @@
 ---
 title: Sculpt
+layout_lightbox: true
 aliases:
   - /accessories/sculpt/
 sidebar:
@@ -35,6 +36,12 @@ Sculpt comes as a set of keycaps for self-assembly on your keyboard. All keycaps
 {{< details title="K:03, Imperial44, Velvet, OP36" closed="true" >}}
 
 [<img src="/images/layouts/sculpt_layout_en_02.svg" alt="Keycap placement - K:03, Imperial44, Velvet, OP36" width="720">](/images/layouts/sculpt_layout_en_02.svg)
+
+{{< /details >}}
+
+{{< details title="SM62" closed="true" >}}
+
+{{< layout-lightbox src="/images/layouts/sm62_sculpt_en.svg" alt="Sculpt keycap placement on SM62" width="720" >}}
 
 {{< /details >}}
 

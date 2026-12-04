@@ -1,5 +1,6 @@
 ---
 title: "Sculpt"
+layout_lightbox: true
 aliases:
   - /accessories/sculpt/
 sidebar:
@@ -37,6 +38,12 @@ Sculpt поставляется в виде набора кейкапов для
 {{< details title="K:03, Imperial44, Velvet, OP36" closed="true" >}}
 
 [<img src="/images/layouts/sculpt_layout_ru_02.svg" alt="Раскладка - K:03, Imperial44, Velvet, OP36" width="720">](/images/layouts/sculpt_layout_ru_02.svg)
+
+{{< /details >}}
+
+{{< details title="SM62" closed="true" >}}
+
+{{< layout-lightbox src="/images/layouts/sm62_sculpt_ru.svg" alt="Расположение кейкапов Sculpt на SM62" width="720" >}}
 
 {{< /details >}}
 
