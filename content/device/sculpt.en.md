@@ -39,9 +39,9 @@ Sculpt comes as a set of keycaps for self-assembly on your keyboard. All keycaps
 
 {{< /details >}}
 
-{{< details title="SM62" closed="true" >}}
+{{< details title="Space Mission 62" closed="true" >}}
 
-{{< layout-lightbox src="/images/layouts/sm62_sculpt_en.svg" alt="Sculpt keycap placement on SM62" width="720" >}}
+{{< layout-lightbox src="/images/layouts/sm62_sculpt_en.svg" alt="Sculpt keycap placement on Space Mission 62" width="720" >}}
 
 {{< /details >}}
 
