@@ -41,9 +41,9 @@ Sculpt поставляется в виде набора кейкапов для
 
 {{< /details >}}
 
-{{< details title="SM62" closed="true" >}}
+{{< details title="Space Mission 62" closed="true" >}}
 
-{{< layout-lightbox src="/images/layouts/sm62_sculpt_ru.svg" alt="Расположение кейкапов Sculpt на SM62" width="720" >}}
+{{< layout-lightbox src="/images/layouts/sm62_sculpt_ru.svg" alt="Расположение кейкапов Sculpt на Space Mission 62" width="720" >}}
 
 {{< /details >}}
 
