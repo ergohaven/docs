@@ -1074,6 +1074,10 @@ html.dark .firmware-picker .firmware-picker__download {
   cursor: zoom-in;
 }
 
+.layout-lightbox-trigger--center {
+  margin-inline: auto;
+}
+
 .layout-lightbox-trigger img {
   display: block;
   max-width: 100%;
