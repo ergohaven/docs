@@ -1,0 +1,51 @@
+{{- $inner := .Inner -}}
+{{- $tabs := .Store.Get "entropy-tabs" -}}
+{{- $id := printf "entropy-tabs-%d" .Ordinal -}}
+<style>
+.entropy-tabs { margin: 1rem 0; --et-bg: #fcfbfa; --et-active: #eee0e2; --et-text: #363335; --et-border: #ded8d9; }
+.dark .entropy-tabs { --et-bg: #222124; --et-active: #55383f; --et-text: #eee9eb; --et-border: #464044; }
+.entropy-tabs__list { display: flex; box-sizing: border-box; width: min(100%, 22rem); max-width: 100%; margin: 0 auto 1rem; padding: 4px; border: 1px solid var(--et-border); border-radius: 999px; background: var(--et-bg); }
+.entropy-tabs__list button { flex: 1 1 0%; min-width: 0; text-align: center; margin: 0; padding: 8.8px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--et-text); font: inherit; font-size: .8rem; font-weight: 650; line-height: 1.4; cursor: pointer; }
+.entropy-tabs__list button[aria-selected="true"] { background: var(--et-active); }
+.entropy-tabs__list button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.entropy-tabs__panel { padding-top: .75rem; }
+.entropy-tabs__panel[hidden] { display: none; }
+</style>
+<div class="entropy-tabs" id="{{ $id }}">
+  <div class="entropy-tabs__list" role="tablist" aria-label="{{ .Get "label" }}">
+    {{- range $index, $tab := $tabs }}
+      <button type="button" role="tab" id="{{ $id }}-tab-{{ $index }}" aria-controls="{{ $id }}-panel-{{ $index }}" aria-selected="{{ if eq $index 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $index 0 }}0{{ else }}-1{{ end }}">{{ $tab.title }}</button>
+    {{- end }}
+  </div>
+  {{- range $index, $tab := $tabs }}
+    <div class="entropy-tabs__panel" role="tabpanel" id="{{ $id }}-panel-{{ $index }}" aria-labelledby="{{ $id }}-tab-{{ $index }}" tabindex="0"{{ if ne $index 0 }} hidden{{ end }}>{{ $tab.content }}</div>
+  {{- end }}
+</div>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  const buttons = [...root.querySelectorAll('[role="tab"]')];
+  const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+  const activate = index => {
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-selected', String(i === index));
+      button.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+  };
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => activate(index));
+    button.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + buttons.length) % buttons.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = buttons.length - 1;
+      else return;
+      event.preventDefault();
+      activate(next);
+      buttons[next].focus();
+    });
+  });
+})();
+</script>

@@ -1,161 +1,75 @@
 ---
 title: Universal Symbols
-weight: 5
+weight: 3
 layout_lightbox: true
-video_lightbox: true
-prev: features
-next: troubleshooting
 ---
 
-Universal Symbols let you assign punctuation that produces the same character in English and Russian operating-system layouts
-
-A regular key sends the same HID code regardless of language, so its result depends on the active layout, while a Universal action selects the correct combination inside compatible RMK firmware
+Universal Symbols are intended to produce the same punctuation in English and Russian OS layouts — unlike a regular symbol, a supported firmware action selects the required combination
 
 {{< callout type="important" >}}
-Universal Symbols are available only on Vial-RMK devices whose firmware advertises this capability to Entropy
+The tab and available actions depend on firmware — Entropy 0.7 provides Universal Symbols categories for compatible QMK and RMK devices, but does not add this capability to every keyboard
 {{< /callout >}}
 
-Once assigned, Universal Symbols work autonomously in firmware and do not require Entropy to stay open
+<span id="assignment"></span>
 
-Entropy is used for configuration and automatic operating-system layout synchronization
+{{< details title="Adding symbols" closed="true" >}}
 
-## Available symbols
+1. Connect the device and select a layer
+2. Click the intended key
+3. Open **Universal**
+4. Choose an available punctuation action
 
-The **Universal** picker tab contains 33 characters: 32 ASCII punctuation characters and the numero sign №:
+The **Symbols** tab contains regular symbols whose output depends on the active input layout. Do not confuse them with universal symbols
 
-```text
-. , ; : ! ? / ` ~ ' " ( ) [ ] { } < >
-- + * = # @ $ % ^ & | \ _ №
-```
+{{< /details >}}
 
-{{< video autoplay="true" loop="true" muted="true" src="/video/entropy/universal-picker-en.mp4" >}}
+<span id="control-actions"></span>
 
-Compatible firmware also exposes the Russian letters `х`, `б`, `ю`, and `ъ` under **Special → International**, hold Shift for an uppercase letter
+{{< details title="Switching layouts" closed="true" >}}
 
-The picker does not include Unicode typography, arrows, mathematical signs, or extra currency symbols
+You can switch layouts through the operating system or with the `Universal Toggle`, `Universal EN`, and `Universal RU` keycodes
 
-## Assignment
+To switch layouts from the keyboard, assign the keycodes you need and press the corresponding key once:
 
-1. Connect a compatible RMK device
-2. Open the required layer
-3. Click a key on the layout
-4. Open the **Universal** tab
-5. Select a punctuation character or control action
+- `Universal Toggle` — switch between English and Russian layouts
+- `Universal EN` — switch to the English layout
+- `Universal RU` — switch to the Russian layout
 
-Entropy displays these assignments with a two-line `Universal` legend and the selected character or action name
+If you switch layouts through the operating system, keep Entropy running in the background with **Config → Live Features → Layout sync** enabled
+
+If universal symbols come out wrong after switching input languages, sync the operating system and firmware layouts: assign `Universal Sync` to any key and press it
+
+{{< /details >}}
+
+{{< details title="PC/macOS modes" closed="true" >}}
+
+The mode for universal symbols depends on the operating system: use **PC mode** on Windows and Linux, and **macOS mode** on macOS
+
+To switch modes, use the `Universal macOS` keycode
+
+{{< /details >}}
+
+<span id="testing"></span>
+
+{{< details title="macOS: ANSI/ISO keyboard types" closed="true" >}}
+
+On a Mac, the keyboard type must match in macOS and Entropy for the backtick (`` ` ``) and tilde (`~`) to work correctly:
+
+- Set the keyboard type (ANSI or ISO) in Keyboard Setup Assistant: open **System Settings → Keyboard**, then choose **Change Keyboard Type** or **Identify Keyboard**
+- In Entropy, select the same keyboard type (ANSI or ISO): **Config → Live Features → Keyboard type for Universal Symbols**
+
+{{< layout-lightbox src="/images/entropy-0.7/universal-keyboard-type-en.jpg" alt="Selecting the ANSI or ISO keyboard type in Entropy" width="900" >}}
+
+{{< /details >}}
 
 ## Combos and Tap Dance
 
-On compatible RMK firmware, Universal Symbols and Russian letters are available beyond regular key assignments:
+Use a Universal action as a Combo output or Tap Dance action only if that firmware's corresponding picker offers it
 
-- In **Combos** — as the output action
-- In **Tap Dance** — for Tap, Hold, Double Tap, and Tap + Hold actions
-
-Entropy preserves these actions without loss when exporting and importing `.entlayout` files
-
-## Control actions
-
-| Action | Behavior | When to use it |
-| --- | --- | --- |
-| `Toggle` | Toggles the English/Russian layout and firmware state | Primary manual language-switch key |
-| `Sync` | Toggles only the firmware's internal layout state without changing the OS layout | When the OS and firmware states no longer match |
-| `EN` | Explicitly switches the layout and firmware state to English | Dedicated switch-to-English key |
-| `RU` | Explicitly switches the layout and firmware state to Russian | Dedicated switch-to-Russian key |
-| `macOS` | Toggles Russian-layout mappings between PC and macOS | Correct punctuation on macOS |
-
-`Toggle`, `EN`, and `RU` support autonomous use without Entropy
-
-`Sync` does not send a system language switch, so it corrects firmware state without changing the layout already selected in the operating system
-
-The `macOS` action changes the mapping table in firmware: leave PC mode enabled on Windows/Linux and use macOS mode on Apple computers
-
-{{< video autoplay="true" loop="true" muted="true" src="/video/entropy/universal-controls-en.mp4" >}}
-
-Layout Indicator highlights the active key, while the system language indicator makes the result of `Toggle`, `EN`, and `RU` visible
-
-## Keyboard type in macOS
-
-{{% steps %}}
-
-### Set the keyboard type in macOS
-
-Use the macOS Keyboard Setup Assistant to assign **ANSI** or **ISO** to the intended keyboard
-
-### Select the same type in Entropy
-
-Open **Config → Live Features** and set **Keyboard type for Universal Symbols** to the same type — **ANSI** or **ISO**
-
-{{< layout-lightbox src="/images/entropy/universal-keyboard-type-en.jpg" alt="Selecting ANSI or ISO keyboard type in Entropy" width="900" >}}
-
-### Restart the keyboard
-
-Restart the keyboard after changing its type in macOS
-
-### Test the symbols
-
-Test **Universal Grave** and **Universal Tilde** — they should produce `` ` `` and `~`, respectively
-
-{{% /steps %}}
-
-## Layout Sync
-
-Layout Sync reports the current operating-system layout to firmware and automatically corrects its internal state after a system language switch
-
-1. Open **Config → Live Features**
-2. Find **Layout Sync**
-3. Make sure the row displays **ready**
-4. Enable the switch
-5. Allow Entropy to keep running in the background
-
-{{< layout-lightbox src="/images/entropy/layout-sync.png" alt="Layout Sync ready" width="900" >}}
-
-{{< video autoplay="true" loop="true" muted="true" src="/video/entropy/layout-sync-en.mp4" >}}
-
-With Layout Sync enabled, you can change language through the operating system and Entropy keeps firmware state synchronized
-
-| System | Data source |
-| --- | --- |
-| Windows | Foreground-window layout |
-| KDE Plasma | Active layout over D-Bus on Wayland or X11 |
-| GNOME | Active layout over IBus D-Bus on Wayland or X11 |
-| Other Linux X11 environments | Active XKB group |
-| macOS | Current input source |
-
-Other Linux Wayland environments may display **needs setup**, in which case use the firmware control actions or a supported KDE/GNOME/X11 session
-
-{{< callout type="info" >}}
-Universal Symbols use IBus only as a source of GNOME layout state, while the characters themselves are produced by firmware. The separate Entropy IBus backend is installed only for Text Expander
-{{< /callout >}}
-
-## Choosing a workflow
-
-### Entropy always runs in the background
-
-Enable Layout Sync and switch language through the operating system as usual
-
-Keep `Sync` on an accessible layer as a manual recovery action
-
-### Entropy does not run in the background
-
-Assign `Toggle` or dedicated `EN` and `RU` actions so firmware can manage the language autonomously
-
-If the language was changed by another method and punctuation becomes incorrect, press `Sync` once and test the output
-
-## Testing
-
-1. Open a text editor
-2. Select the English layout
-3. Press an assigned Universal Symbol
-4. Switch to the Russian layout
-5. Press the same key
-
-The same character should appear both times
-
-If the character differs, check Layout Sync, press `Sync`, and verify the PC/macOS mode
+Universal Symbols support on regular keys does not by itself guarantee support in every additional editor
 
 ## If the tab is missing
 
-- Update the device's RMK firmware to a version with Universal Symbols
-- Reconnect the device
-- Wait for Entropy to load firmware capabilities automatically after reconnecting
-- Make sure the device is connected through Vial-RMK rather than firmware without this capability
+Check firmware capabilities and version, then reconnect — a missing tab on unsupported firmware is not an Entropy error
+
+The Russian legend profile in [App settings](../settings/#russian-legend-profiles) changes labels, not the input language or Universal Symbols support

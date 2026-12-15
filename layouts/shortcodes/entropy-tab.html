@@ -1,0 +1,2 @@
+{{- $content := .Inner | .Page.RenderString -}}
+{{- .Parent.Store.Add "entropy-tabs" (slice (dict "title" (.Get "title") "content" $content)) -}}

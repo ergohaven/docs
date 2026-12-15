@@ -1,175 +1,96 @@
 ---
 title: Troubleshooting
-weight: 6
-prev: universal-symbols
+weight: 7
 ---
 
 ## Entropy does not start
 
-{{< tabs items="Windows,macOS,Linux" >}}
-  {{< tab >}}
+- **Windows:** verify the x86_64 `.exe` — install Microsoft Visual C++ v14 x64 Redistributable if a required runtime is missing
+- **macOS:** choose the correct architecture, move the application to **Applications**, and use **Privacy & Security → Open Anyway** if a verified build is blocked
+- **Linux:** check x86_64 architecture and glibc 2.35 or newer — allow AppImage execution, and launch from a terminal to capture any error
 
-- Make sure you downloaded `windows-x86_64.exe`
-- In SmartScreen, click **More info → Run anyway**
-- Move the file from a temporary folder to a permanent location and run it again
-- Check whether antivirus software blocked the file
+Do not disable system protection for an unverified download — see [Installation](../getting-started/#install-entropy)
 
-  {{< /tab >}}
-  {{< tab >}}
+## The 0.7 update is not offered
 
-- Make sure you selected the correct architecture: `arm64` for Apple Silicon or `x86_64` for Intel
-- Drag the application from the DMG to `/Applications`
-- Run:
+When upgrading from 0.6.0, [download the application manually](https://github.com/ergohaven/entropy/releases/tag/v0.7) and replace the old build — the 0.6.0 updater does not recognize the two-component `v0.7` tag
 
-  ```bash
-  xattr -dr com.apple.quarantine /Applications/Entropy.app
-  open /Applications/Entropy.app
-  ```
-
-  {{< /tab >}}
-  {{< tab >}}
-
-- Allow the AppImage to run with `chmod +x <file>.AppImage`
-- Run it from a local filesystem rather than directly from an archive or network folder
-- If no window appears, run the AppImage from Terminal and save the error output
-
-  {{< /tab >}}
-{{< /tabs >}}
+Save your layout as `.entlayout` and export application settings before updating
 
 ## Device not found
 
-1. Check the USB cable or device charge
-2. Reconnect the device and wait for another scan
-3. Open **Layout** and select the device manually
-4. Close other configurators that may be holding the HID interface
-5. Test another USB port
+1. Check the data-capable cable or Bluetooth device charge
+2. Close other configurators and reconnect
+3. Select the intended connection in **Layout**
+4. Try another USB port
+5. Verify that firmware provides a compatible Vial interface
 
-For Bluetooth, pair the device in operating-system settings first and then select its Bluetooth connection in Entropy
+For Bluetooth, pair in the OS first — USB and Bluetooth connections for one device may appear as separate entries
 
-If both USB and Bluetooth entries exist for the same device, select the transport currently in use
+On Linux, install udev rules through **Config → App settings → Vial access**, then reconnect
 
-### Linux
-
-Open **Config → App settings → Vial access**, click **Install rules**, and reconnect the device
-
-Do not run Entropy as root for normal use
-
-### macOS Bluetooth
-
-Allow Entropy under **System Settings → Privacy & Security → Input Monitoring**, fully quit the application, and launch it again
-
-## Device locked
-
-Some Vial devices prevent configuration changes until they are unlocked
-
-1. Open **Config**
-2. Click **Unlock device**
-3. Hold the physical keys highlighted on the layout
-4. Wait for the successful unlock message
-
-You can lock the device again through the same menu after configuration
+On macOS, check **Input Monitoring** for Bluetooth detection issues and fully restart the application
 
 ## Device data takes too long to load
 
-Over Bluetooth, Entropy loads the first layer immediately and reads other layers and settings in the background
+Bluetooth data may load gradually — wait for completion without switching devices mid-operation
 
-- Do not switch devices during initial loading
-- Click **Retry** if only one section failed
-- Reconnect the device after repeated failures
-- After updating firmware, reconnect the device and wait for its capabilities to load automatically
-
-There is no manual device-data refresh action: Entropy checks firmware and loads device data automatically on connection
+Use the offered retry for a failed section, or reconnect after repeated failures — reconnect after a firmware update as well
 
 ## A menu item is missing
 
-Entropy hides features that the firmware does not expose
+Wait for device loading and check firmware version and capabilities — a missing unsupported feature is not an application error
 
-- Check the firmware version
-- Connect the device and wait for all data to load
-- Reconnect the device after flashing new firmware
-- Confirm that the required capability is supported by this firmware
-
-Missing RGB, Auto Shift, Combos, modules, Universal Symbols, or another page is expected when firmware does not advertise that feature
-
-## Firmware update not found
-
-The automatic check under **Layout → About device** is available only for supported Ergohaven RMK profiles
-
-- If update rows are not shown, the connected firmware does not report a supported update profile
-- **Published package not found** means Entropy could not find an exact ZIP for the device model and topology
-- After a network error, verify access to GitHub and click **Check** again
-- If automatic download is unavailable, find the package manually on the [Firmware](/firmware/) page
-
-Entropy does not install the downloaded package automatically
+Macros, Combos, Tap Dance, Key Overrides and Universal Symbols are not guaranteed on every device
 
 ## Changes are not saved
 
-- Unlock the Vial device
-- Wait for **Saved** before disconnecting
-- Avoid starting several long operations at once over Bluetooth
-- After a **Write failed** status, reconnect the device and try again
-- Create a backup before importing a large layout again
+- Wait for writing to finish before disconnecting
+- Avoid simultaneous long operations over Bluetooth
+- Reconnect and retry after a write error
+- If firmware prevents writing, follow your model's access instructions
+- Save `.entlayout` before trying another import
 
 ## `.entlayout` import error
 
-- Make sure the selected file is `.entlayout`, not an unrelated JSON file
-- Do not edit the `format` and `version` fields manually
-- Connect the target device before starting import
-- Use exact mapping for the same model and universal mapping for another compatible geometry
-- Review **Skipped** and **Firmware issues** in the report
+Verify that you selected a layout file, the target device is connected and its firmware supports the required actions
 
-Entropy creates an automatic backup of the current layout before applying the import
+Read the import report — a skipped or incompatible section is not a successfully restored setting
+
+Do not manually edit file-format fields or expect all features to transfer between different models
+
+## Firmware update not found
+
+Checks under **Layout → About device** require a supported update profile
+
+After a network error, check GitHub access and retry — if no suitable package is found, follow [your model's instructions](/firmware/)
+
+Downloading a package does not flash the device automatically
 
 ## Text Expander does not trigger
 
-### General checks
+Check the main toggle, rule toggle, space-free trigger and application exclusions — Entropy must remain running
 
-- Enable **Text Expander**
-- Keep Entropy running in the background
-- Make sure the trigger starts with `:` or `;` and contains no spaces
-- Confirm that the active application is not blacklisted
-- Test with a simple single-line replacement
+- **Windows:** enable the expander and start with a simple `:h` → `Hello` rule
+- **macOS:** grant **Accessibility** and **Input Monitoring**, restart the application and verify active capture
+- **GNOME/IBus:** install the component, confirm **Use Entropy** and select an Entropy source — installation alone is not enough
 
-### Windows
-
-Restart Entropy and test the rule in Notepad
-
-### macOS
-
-Grant Accessibility and Input Monitoring, then click **Restart event capture** in Backend setup
-
-### Linux
-
-Install IBus, add an **Entropy Text Expander** input source, and select it before typing the trigger
+See [Text Expander](../advanced/text-expander/)
 
 ## A Universal Symbol produces the wrong character
 
-1. Confirm that the key uses an action from **Universal** rather than a regular symbol
-2. Open **Config → Live Features** and check Layout Sync
-3. Press `Sync` once
-4. Check `macOS` mode: off on Windows/Linux and on for macOS
-5. Repeat the test in English and Russian layouts
+Verify that the assignment comes from **Universal**, firmware EN/RU state matches the OS language and PC/macOS mode is correct — use the available `Sync` action to correct a manual mismatch
 
-### macOS: the selected keyboard type is not applied
+On macOS, also verify ANSI/ISO for the intended device in Keyboard Setup Assistant and restart the keyboard after a change
 
-Temporarily disconnect other external HID devices, including Bluetooth mice and USB receivers, and repeat keyboard type setup through the macOS Keyboard Setup Assistant. The assistant may change another device's entry. Restart the keyboard after setup
-
-See [Universal Symbols](../universal-symbols) for details
+Russian legend profiles change labels, not the actual OS layout — see [Universal Symbols](../universal-symbols/)
 
 ## Collecting diagnostics
 
-1. Open **Config → App settings**
-2. Enable **Diagnostics**
-3. Reproduce the issue
-4. Disable diagnostics after testing
+1. Enable **Diagnostics** under **Config → App settings**
+2. Reproduce the issue and save the error message
+3. Disable diagnostics afterwards
 
-When asking for help, include:
+When asking for help, include the Entropy version and platform from **About Entropy**, model and firmware from **About device**, OS and desktop environment, USB/Bluetooth connection and reproduction steps
 
-- Entropy version from **About Entropy**
-- Operating system and desktop environment
-- Device model and firmware version from **About device**
-- Connection type: USB or Bluetooth
-- Steps leading to the issue
-- Error message and diagnostics log
-
-Remove usernames, local paths, and other private data from logs before sharing them
+Remove private information, usernames and private paths before sharing logs
