@@ -76,8 +76,30 @@ for (const page of pages) {
     assert.match(visible[0].textContent, /firmware-picker__instruction/);
   }
   const expected = ['rmk-k04', 'rmk-k04-qube', 'phenom', 'rmk-k04-mini', 'rmk-k04-mini-qube', 'phenom-mini', 'rmk-k04-micro', 'rmk-k04-micro-qube', 'phenom-micro', 'qmk-sm62', 'rmk-k03-v4', 'rmk-k03-v4-qube', 'rmk-imperial44', 'rmk-imperial44-qube', 'rmk-op36', 'rmk-op36-qube', 'rmk-velvet-v3', 'rmk-velvet-v3-qube', 'qmk-macropad-v3'];
-  assert.deepEqual(options.map(o => o.dataset.firmwareValue), expected, 'Only approved models in unchanged relative order');
+  expected.push('service-rmk-reset', 'service-zmk-qube');
+  assert.deepEqual(options.map(o => o.dataset.firmwareValue), expected, 'Only approved models and service entries, in order');
   assert.equal(devices.length, expected.length, 'No archived hidden panels');
+  for (const [id, file, title] of [
+    ['service-rmk-reset', 'settings-reset-v0.1.4.zip', /Как использовать прошивку сброса|How to use the reset firmware/],
+    ['service-zmk-qube', 'qube_rmk_to_zmk_reset.uf2', /Как вернуть прошивку Qube|How to migrate Qube firmware/],
+  ]) {
+    choose(id);
+    assert.equal(field.hidden, true);
+    const visible = devices.filter(d => !d.hidden);
+    assert.equal(visible.length, 1);
+    const panel = visible[0].textContent;
+    assert.match(panel, title);
+    assert.match(panel, /Служебные прошивки|Service firmware/);
+    assert.ok([...panel.matchAll(/<a\b[^>]*>/g)].some(([link]) => link.includes('/' + file)), `Missing download for ${id}`);
+    assert.doesNotMatch(panel, /data-firmware-release-link/, 'Service downloads stay pinned');
+    if (id === 'service-zmk-qube') {
+      assert.match(panel, /releases\/download\/2026\.03\.16\/settings_reset-ergohaven-zmk\.uf2/);
+      assert.match(panel, /SoftDevice S140/);
+    } else {
+      assert.match(panel, /<code>settings_reset\.uf2<\/code>/);
+      assert.match(panel, /удаляет сохранённые настройки|erases saved settings/);
+    }
+  }
   choose('qmk-macropad-v3');
   assert.ok(devices.find(d => !d.hidden).textContent.includes('1.0_macropad_v3.uf2'));
   choose('qmk-sm62');
