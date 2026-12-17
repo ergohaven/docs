@@ -167,3 +167,26 @@ groups:
         files:
           - label: { ru: Скачать, en: Download }
             url: https://github.com/ergohaven/vial-qmk/releases/download/1.0/1.0_sm62_v1.uf2
+
+  - id: service
+    name:
+      ru: Служебные прошивки
+      en: Service firmware
+    devices:
+      - id: service-rmk-reset
+        name: RMK — сброс всех настроек
+        name_en: RMK — reset all settings
+        picker_break_before: true
+        description:
+          ru: Сброс удаляет сохранённые настройки. Перед сбросом экспортируйте раскладку в Entropy
+          en: The reset erases saved settings. Export your layout in Entropy before resetting
+        files:
+          - label: { ru: Скачать, en: Reset firmware }
+            url: https://github.com/ergohaven/rmk/releases/download/v0.1.4/settings-reset-v0.1.4.zip
+            pinned: true
+      - id: service-zmk-qube
+        name: ZMK — миграция Qube с RMK
+        name_en: ZMK — Qube migration from RMK
+        files:
+          - label: { ru: Скачать, en: Migration firmware }
+            url: https://github.com/ergohaven/ergohaven-zmk/releases/download/2026.03.16/qube_rmk_to_zmk_reset.uf2

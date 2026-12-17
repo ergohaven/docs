@@ -300,14 +300,16 @@ service_rmk:
   ru:
     title: Как использовать прошивку сброса
     steps:
+      - "Распакуйте архив: для сброса нужен файл <code>settings_reset.uf2</code>"
       - "Подключите устройство или половинку клавиатуры по USB-C и дважды быстро нажмите <code>Reset</code>"
-      - "Скопируйте файл сброса RMK на появившийся диск"
+      - "Скопируйте <code>settings_reset.uf2</code> на появившийся диск"
       - "После перезагрузки установите обычную прошивку для вашей модели; для сплит-клавиатуры повторите действия на обеих половинках"
   en:
     title: How to use the reset firmware
     steps:
+      - "Extract <code>settings_reset.uf2</code> from the archive"
       - "Connect the device or keyboard half via USB-C and quickly double-press <code>Reset</code>"
-      - "Copy the RMK reset file to the drive that appears"
+      - "Copy <code>settings_reset.uf2</code> to the drive that appears"
       - "After the device restarts, install the regular firmware for your model; repeat the steps on both halves of a split keyboard"
 
 service_zmk:
@@ -330,14 +332,14 @@ service_zmk_qube:
     steps:
       - "Подключите Qube по USB-C и дважды быстро нажмите <code>Reset</code>"
       - "Скопируйте <code>qube_rmk_to_zmk_reset.uf2</code> на появившийся диск"
-      - "После перезагрузки установите обычную прошивку Qube для вашей модели клавиатуры — <code>*_qube-ergohaven-zmk.uf2</code>"
-      - "Для половинок клавиатуры сначала используйте «ZMK — сброс всех настроек», затем установите соответствующие прошивки"
-    note: "Восстанавливает SoftDevice S140 после прошивки несовместимым файлом RMK или Qube/dongle. После восстановления необходимо установить штатную прошивку устройства."
+      - 'После перезагрузки установите <a href="https://github.com/ergohaven/ergohaven-zmk/releases/tag/2026.03.16">прошивку Qube на ZMK для вашей модели</a> — <code>*_qube-ergohaven-zmk.uf2</code>'
+      - 'Для половинок клавиатуры сначала используйте <a href="https://github.com/ergohaven/ergohaven-zmk/releases/download/2026.03.16/settings_reset-ergohaven-zmk.uf2">файл сброса ZMK</a>, затем установите соответствующие прошивки'
+    note: "Прошивка миграции восстанавливает SoftDevice S140 на Qube. Она не заменяет штатную прошивку устройства"
   en:
     title: How to migrate Qube firmware from RMK back to ZMK
     steps:
       - "Connect Qube via USB-C and quickly double-press <code>Reset</code>"
       - "Copy <code>qube_rmk_to_zmk_reset.uf2</code> to the drive that appears"
-      - "After Qube restarts, install the regular <code>*_qube-ergohaven-zmk.uf2</code> firmware for your keyboard model"
-      - "For the keyboard halves, first use ‘ZMK — reset all settings’, then install the corresponding firmware"
-    note: "Restores SoftDevice S140 after an incompatible RMK or Qube/dongle firmware file has been installed. The regular device firmware must be installed afterward."
+      - 'After Qube restarts, install the regular <a href="https://github.com/ergohaven/ergohaven-zmk/releases/tag/2026.03.16">ZMK Qube firmware for your keyboard model</a> — <code>*_qube-ergohaven-zmk.uf2</code>'
+      - 'For the keyboard halves, first use the <a href="https://github.com/ergohaven/ergohaven-zmk/releases/download/2026.03.16/settings_reset-ergohaven-zmk.uf2">ZMK reset file</a>, then install the corresponding firmware'
+    note: "The migration firmware restores SoftDevice S140 on Qube. It does not replace the regular device firmware"
