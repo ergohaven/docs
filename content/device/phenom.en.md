@@ -113,4 +113,4 @@ Firmware files and update instructions are available [here](https://docs.eh.indu
 
 The keyboard comes with a *3-year warranty and service support*.
 
-If you have any questions about setup, firmware, or operation, please contact [the Ergohaven Discord Server](https://discord.gg/UttstCMWg) or [knowledge base](https://docs.eh.industries/)
+If you have any questions about setup, firmware, or operation, please contact [the Ergohaven Discord Server](https://discord.gg/v5J9gtjDf) or [knowledge base](https://docs.eh.industries/)
