@@ -6,6 +6,19 @@ layout_lightbox: true
 
 Universal Symbols are intended to produce the same punctuation in English and Russian OS layouts — unlike a regular symbol, a supported firmware action selects the required combination
 
+## Without Entropy
+
+On a supported firmware, Universal Symbols work without Entropy running when layouts are switched with assigned `Universal Toggle`, `Universal EN`, or `Universal RU` keycodes
+
+Entropy is required to configure the layout through the configurator and synchronize the operating system input language. When changing language through the OS, keep Entropy running in the background and enable **Config → Live Features → Layout sync**
+
+| Scenario | Entropy running |
+| --- | --- |
+| Switching with assigned keycodes | Not required |
+| Synchronizing an OS language change | Required, including in the background |
+
+Universal Symbols may be unavailable on unsupported firmware even when Entropy is not running
+
 {{< callout type="important" >}}
 The tab and available actions depend on firmware — Entropy 0.7 provides Universal Symbols categories for compatible QMK and RMK devices, but does not add this capability to every keyboard
 {{< /callout >}}

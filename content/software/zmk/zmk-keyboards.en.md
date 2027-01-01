@@ -17,7 +17,7 @@ Step 2. Next, the halves need to be connected to each other. To do this, simulta
 
 Step 3. Once the keyboard is turned on and the halves are connected, you can proceed to connect it to device. First, make sure that the current connection profile is cleared by pressing `&BT_CLR` (in the default layout, the profile control keys are located on layer 3; you can switch to it by holding down the layer 1 and 2 switch keys). This will reset the devices bound to the profile.
 
-![image](/images/zmk-keyboards/sel_clr-en.png)
+![image](/images/zmk-keyboards/sel-clr-en.png)
 
 Step 4. Next, to connect to a device via Bluetooth, you need to press the profile selection key, for example, `&BT_SEL 0`.
 

@@ -1,6 +1,6 @@
 ---
 title: About Entropy
-weight: 1
+weight: 4
 ---
 
 Open **Config → About Entropy** to inspect the installed version, platform and application update status

@@ -18,26 +18,6 @@ aliases:
 
 [Key Overrides](key-overrides/) replace a key action under specified modifier and layer conditions — firmware support is required
 
-## App settings
+## Matrix Tester
 
-General preferences and legend profiles are now under [Settings](../settings/)
-
-## Macros
-
-See [Macros](../macros-and-combos/macros/)
-
-## Tap Dance
-
-See [Tap Dance](../macros-and-combos/tap-dance/)
-
-## Combos
-
-See [Combos](../macros-and-combos/combo/)
-
-## Layout Indicator
-
-See [Layout Indicator](../layouts/#layout-indicator)
-
-## Device firmware updates
-
-See [About device](../layouts/#about-device)
+[Matrix Tester](matrix-tester/) shows pressed keys and helps check switches and firmware key-press reporting

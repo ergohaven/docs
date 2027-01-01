@@ -9,7 +9,7 @@ The program let's you customize your keyboard with an easy and intuitive interfa
 
 ## First use
 
-- Download and install the [latest version of the program](https://eh.industries/vial) or use the web version
+- Download and install the [latest version of the program](https://get.vial.today/download/) or use the [web version](https://vial.rocks/)
 - Connect your keyboard and it will be automatically detected
 - Unlock the keyboard by clicking on the **Security** menu and then **Unlock**, and follow the instructions that will be displayed on the screen
 - Change any key you want and it will be instantly remapped, customize various options to your liking

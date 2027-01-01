@@ -63,11 +63,6 @@ languages:
           pageRef: /
           weight: 1
 
-        - identifier: blog
-          name: Blog
-          pageRef: /blog
-          weight: 2
-
         - identifier: roadmap
           name: Roadmap
           pageRef: /roadmap

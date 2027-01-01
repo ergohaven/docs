@@ -54,13 +54,13 @@ A brief summary of the actions available while on the *settings layer*:
 
 - Tapping the **left and right buttons** simultaneously will exit the *settings layer*.
 
-> For more details on connecting to multiple devices and the purpose of the listed functions, please refer to the user manual <a href="https://journey.ergohaven.xyz/en-gb/pages/docs/zmk-keyboards#connecting-to-multiple-devices/" target="_blank">First Steps with a ZMK Keyboard</a>.
+> For more details on connecting to multiple devices and the purpose of the listed functions, please refer to the user manual <a href="https://docs.eh.industries/software/zmk/zmk-keyboards/#connecting-to-multiple-devices" target="_blank">First Steps with a ZMK Keyboard</a>.
 
 ![image](/images/tb-mini-v3/adjust-layout-en.png)
 
 ## Configuring Trackball Keys
 
-Any **behavior** can be assigned to the trackball keys using the <a href="https://journey.ergohaven.xyz/en-gb/pages/docs/keymap-editor/" target="_blank">keymap editor</a>.
+Any **behavior** can be assigned to the trackball keys using the <a href="https://docs.eh.industries/software/zmk/keymap-editor/" target="_blank">keymap editor</a>.
 
 For example, if you rarely use Sniper Mode but frequently use Scroll Mode, you can swap their activation methods: activate Scroll Mode by holding the right mouse button, and Sniper Mode by holding down both buttons.
 Or, if you often use applications where holding down MMB is used, you can remove the action when holding down the *LMB + RMB* combo, assigning `&mkp MB3` to it.
@@ -69,7 +69,7 @@ Or, if you often use applications where holding down MMB is used, you can remove
 
 ## Firmware, Charge Monitoring
 
-Firmware updating and charge monitoring are similar to <a href="https://journey.ergohaven.xyz/en-gb/pages/docs/keymap-editor/" target="_blank">wireless keyboards on ZMK</a>.
+Firmware updating and charge monitoring are similar to <a href="https://docs.eh.industries/software/zmk/zmk-keyboards/#keyboard-firmware" target="_blank">wireless keyboards on ZMK</a>.
 
 ## Switching Modes
 
