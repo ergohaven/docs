@@ -1,8 +1,8 @@
 ---
 title: Переопределение клавиш
-weight: 5
+weight: 3
 aliases:
-  - /software/entropy/advanced/key-overrides/
+  - /software/entropy/macros-and-combos/key-overrides/
 ---
 
 С переопределением одна клавиша может работать по-разному с Shift, Ctrl, Alt или GUI (Win в Windows и Command в macOS). Эти клавиши называют модификаторами

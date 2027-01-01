@@ -79,7 +79,7 @@ See [Text Expander](../advanced/text-expander/)
 
 ## A Universal Symbol produces the wrong character
 
-Verify that the assignment comes from **Universal**, firmware EN/RU state matches the OS language and PC/macOS mode is correct — use the available `Sync` action to correct a manual mismatch
+Verify that the assignment comes from **Universal**, firmware EN/RU state matches the OS language and PC/macOS mode is correct — use the available `Universal Sync` action to correct a manual mismatch
 
 On macOS, also verify ANSI/ISO for the intended device in Keyboard Setup Assistant and restart the keyboard after a change
 

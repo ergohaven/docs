@@ -38,5 +38,7 @@ jobs:
         run: node scripts/test-firmware-picker.cjs "$RUNNER_TEMP/docs-public"
       - name: Test firmware release resolver
         run: node scripts/test-firmware-release-links.cjs
+      - name: Check legacy documentation URLs
+        run: node scripts/test-legacy-links.cjs
       - name: Check whitespace
         run: git diff --check

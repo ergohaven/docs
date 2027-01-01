@@ -11,6 +11,7 @@ These tools run in device firmware and require its support — slot counts, acti
 | [Macros](macros/) | A sequence of actions from one press |
 | [Tap Dance](tap-dance/) | Different actions for taps, holds and repeated presses |
 | [Combos](combo/) | One action from several keys pressed together |
+| [Tap-Hold and One Shot](tap-hold-one-shot/) | Short presses, holds and one-shot actions |
 
 Save `.entlayout` before experimenting and test the result in a simple text editor
 
